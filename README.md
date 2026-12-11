@@ -10,6 +10,7 @@
 
 [<img src="https://img.shields.io/static/v1?label=&message=Java&color=brightgreen" />](https://github.com/topics/java) [<img src="https://img.shields.io/static/v1?label=&message=Selenium&color=orange" />](https://github.com/topics/selenium) [<img src="https://img.shields.io/static/v1?label=&message=Web-Scraping&color=yellow" />](https://github.com/topics/web-scraping) [<img src="https://img.shields.io/static/v1?label=&message=Rotating%20Proxies&color=blueviolet" />](https://github.com/topics/rotating-proxies)
 
+- [What is Selenium proxy integration in Java?](#what-is-selenium-proxy-integration-in-java)
 - [Introduction](#introduction)
 - [Prerequisites](#prerequisites)
 - [Requirements](#requirements)
@@ -23,13 +24,30 @@
   - [Installation Certificate for macOS](#installation-certificate-for-macos)
   - [Installation Certificate for Windows](#installation-certificate-for-windows)
 - [Understanding the Code](#understanding-the-code)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is Selenium proxy integration in Java?
+
+[Selenium](https://www.selenium.dev/) drives a real browser from code; in Java that is the
+`WebDriver` API. Integrating a proxy means pointing the browser at an Oxylabs exit node so the
+pages it loads are fetched through that address.
+
+The difficulty is authentication: Selenium's own `Proxy` class has no reliable way to send a
+username and password to the browser, so this project puts a local forwarding proxy in front,
+which holds the credentials and forwards traffic to
+[Oxylabs' Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=selenium-proxy-integration-java&groupid=877). The code below is complete and runnable, including
+the SSL certificate steps that setup requires.
 
 ## Introduction
 
 Integrating proxies that need authorization using the Selenium framework and Java programming 
 language can be challenging. 
 
-This tutorial contains complete code demonstrating how [Oxylabs’ Residential Proxies](https://oxy.yt/RrBU) can be 
+This tutorial contains complete code demonstrating how [Oxylabs’ Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=selenium-proxy-integration-java&groupid=877) can be 
 easily integrated with Selenium using Java. 
 
 ## Prerequisites
@@ -196,4 +214,53 @@ driver.quit();
 proxy.stop(); 
 ```
 
-If you're having any trouble integrating Oxylabs’ Residential Proxies with Selenium and this guide didn't help you – feel free to contact our customer support at support@oxylabs.io.
+## Practical use cases
+
+| Use case | What the integration gives you |
+| --- | --- |
+| Rendered page collection | A full browser render of a page, fetched through a chosen exit IP |
+| Geo-targeted browsing | The same page loaded from a specific country entry node |
+| Authenticated proxy flows | Username-and-password proxies used from Selenium, which the WebDriver API does not handle on its own |
+| Session-based journeys | A multi-step flow held on a consistent IP across page loads |
+| Cross-browser testing | The same checks run from several regions as part of a JVM test suite |
+| Ad and content verification | What a page renders in a given market, rather than what it is meant to render |
+
+## Why choose Oxylabs?
+
+- **One of the largest proxy pools on the market:** 175M+ residential IPs across 195 countries, with country, city, state, ZIP, ASN and coordinate-level targeting.
+- **Protocols you already use:** HTTP, HTTPS and SOCKS5, authenticated with a username and password or by whitelisting your IP.
+- **Stability you can plan around:** an average 99.9% uptime, with 24/7 system maintenance by in-house engineers.
+- **Ethically sourced:** the residential pool is built from informed, consenting participants, and Oxylabs is a founding member of the Ethical Web Data Collection Initiative.
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Why can't I just set the proxy on the WebDriver options?
+
+You can set the address that way, but Chrome and Firefox will not accept a username and password from the WebDriver `Proxy` object — the browser shows a credentials dialog instead. The local forwarding proxy in this project exists to answer that dialog for you.
+
+### Do I have to install the certificate?
+
+Yes, for HTTPS targets. The local proxy terminates TLS so it can forward authenticated requests, so the machine running the test has to trust its certificate. The macOS and Windows steps are below.
+
+### How do I choose the country the traffic comes from?
+
+Use that country's entry node, or set the country in the proxy username. See the [location settings documentation](https://developers.oxylabs.io/products/proxies/residential-proxies/location-settings?utm_source=github&utm_medium=referral&utm_content=selenium-proxy-integration-java&groupid=877).
+
+### Does this work with headless Chrome?
+
+Yes — the proxy sits between the browser and the internet, so it makes no difference whether the browser has a window. Remember to stop the local proxy as well as the driver when the run ends.
+
+## Learn more
+
+- [Residential Proxies](https://oxylabs.io/products/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=selenium-proxy-integration-java&groupid=877) — the product used in this guide
+- [Residential Proxies documentation](https://developers.oxylabs.io/products/proxies/residential-proxies?utm_source=github&utm_medium=referral&utm_content=selenium-proxy-integration-java&groupid=877)
+- [Pricing](https://oxylabs.io/pricing/residential-proxy-pool?utm_source=github&utm_medium=referral&utm_content=selenium-proxy-integration-java&groupid=877)
+- [Selenium proxy integration in Python](https://github.com/oxylabs/selenium-proxy-integration-python) — the same guide for Python
+- [All proxy integrations](https://github.com/oxylabs/proxy-integrations)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=selenium-proxy-integration-java&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
